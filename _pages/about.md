@@ -20,7 +20,7 @@ My doctoral advisors were Prof. [Jingdong Chen](https://scholar.google.com/citat
 
 **Audio front-end processing.** My research addresses recordings in which voices overlap, sound reflects off walls, or a microphone picks up a loudspeaker’s output. I have studied how to isolate a target speaker and how to [cancel nonlinear acoustic echoes](/publication/2024-05-30-paper-BiAEC-number-5) while preserving near-end speech.
 
-**Reinforcement learning.** I am interested in how feedback can guide an audio system over a sequence of decisions. In spoken interaction, for example, the value of asking a clarifying question depends on whether it helps the conversation succeed a few turns later.
+**Reinforcement learning.** I use reinforcement learning to address three challenges in spoken interaction. In full-duplex dialogue, I focus on when the system should speak, pause, or yield the floor. I also work on preserving a model’s reasoning ability when it processes speech instead of text, and on improving automatic speech recognition (ASR) accuracy in difficult acoustic conditions such as background noise and overlapping speech.
 
 ## Academic service
 
