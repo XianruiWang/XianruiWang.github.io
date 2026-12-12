@@ -1,0 +1,11 @@
+@font-face {
+  font-family: "Profile Fangsong";
+  src: url("../fonts/profile-fangsong.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+[lang|="zh"] {
+  font-family: STFangsong, FangSong, "仿宋", "FangSong_GB2312", "Profile Fangsong", fangsong, serif;
+}

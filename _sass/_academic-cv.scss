@@ -81,7 +81,9 @@
     display: inline-block;
     margin-left: .25em;
     color: var(--cv-teal);
-    font: 500 .72em/1.45 system-ui, sans-serif;
+    font-size: .8em;
+    font-weight: 400;
+    line-height: 1.45;
   }
 
   @media screen and (max-width: 42em) {

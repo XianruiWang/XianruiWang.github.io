@@ -14,7 +14,7 @@ redirect_from:
       <li class="cv-entry cv-entry--current">
         <p class="cv-date">Current</p>
         <div class="cv-detail">
-          <h3>Huawei TopMinds <span class="cv-program-name" lang="zh-Hans">华为天才少年计划</span></h3>
+          <h3>{{ site.author.employer }} <span class="cv-program-name" lang="zh-Hans">{{ site.author.employer_zh }}</span></h3>
           <p>My work focuses on audio perception, understanding, and interaction.</p>
         </div>
       </li>
