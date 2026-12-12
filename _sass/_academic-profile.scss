@@ -77,14 +77,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid $academic-teal; outli
 .profile-text-link { font-size: .92rem; font-weight: 600; text-decoration: none; }
 .profile-text-link:hover { text-decoration: underline; text-underline-offset: .25em; }
 .profile-portrait {
-  position: relative; isolation: isolate; margin: 0 .72rem .72rem .5rem;
+  position: relative; isolation: isolate; width: calc(100% - .8rem); max-width: 25rem; justify-self: end; margin: 0 .72rem .72rem 0;
 }
 .profile-portrait::before {
   content: ""; position: absolute; z-index: -1; inset: .8rem -.8rem -.8rem .8rem;
   background: repeating-linear-gradient(115deg, #c1b899 0, #c1b899 1px, #e9e5d5 1px, #e9e5d5 5px);
 }
 .profile-portrait img {
-  display: block; width: 100%; height: auto; aspect-ratio: 1.43; object-fit: cover;
+  display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover;
   object-position: 52% 45%; border: .38rem solid #fffdf7; box-shadow: 0 0 0 1px #cfcfc0;
 }
 .profile-body { display: grid; grid-template-columns: 1.5fr 1fr; gap: 7%; padding: 3.1rem 0 4.4rem; }
@@ -160,7 +160,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid $academic-teal; outli
   .profile-alias { margin: .7rem 0 1rem; }
   .profile-intro { max-width: 26rem; margin-bottom: 1.2rem; }
   .profile-portrait { margin: 0 .65rem .65rem 0; }
-  .profile-portrait img { aspect-ratio: 1.83; object-position: 50% 39%; }
+  .profile-portrait img { aspect-ratio: 1; }
   .profile-body { display: block; padding: 2rem 0 2.8rem; }
   .profile-body h2 { font-size: 1.85rem; }
   .profile-recent { margin-top: 2rem; padding: 1.65rem 0 0; border: none; border-top: 1px solid $academic-rule; }
