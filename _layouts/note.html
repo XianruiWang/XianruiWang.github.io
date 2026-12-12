@@ -1,0 +1,18 @@
+---
+layout: compress
+---
+<!doctype html>
+<html lang="{{ page.lang | default: site.locale | escape }}">
+  <head>
+    {% include head.html %}
+    {% include head/custom.html %}
+  </head>
+  <body>
+    <main class="note-reader" lang="{{ page.lang | default: site.locale | escape }}">
+      <article>
+        <h1>{{ page.title | escape }}</h1>
+        <div class="page__content">{{ content }}</div>
+      </article>
+    </main>
+  </body>
+</html>
