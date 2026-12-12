@@ -16,6 +16,9 @@ Education
 
 Work experience
 ======
+* **Huawei Top Minds** (current)
+  * Audio perception, understanding, and interaction.
+
 * 2023.03-2025.03: Waseda University
   * Makino Lab, Visiting Scholar
   * Duties includes:

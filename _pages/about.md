@@ -7,7 +7,7 @@ redirect_from:
   - /about.html
 ---
 
-My research at Waseda University focuses on audio and speech signal processing. I work on separating speech sources, cancelling acoustic echoes, reducing reverberation, and locating sound sources.
+I work on audio perception, understanding, and interaction as part of Huawei’s Top Minds program. My research in acoustic signal processing has covered speech source separation, acoustic echo cancellation, dereverberation, and sound source localization.
 
 I received my bachelor’s degree in control science and technology from Northwestern Polytechnical University in Xi’an, China, in 2019. I pursued doctoral research in information and communication engineering at the [Center of Intelligent Acoustics and Immersive Communications](https://www.ciaic.org/). I have also worked as a visiting research fellow at Waseda University in Kitakyushu, Japan.
 

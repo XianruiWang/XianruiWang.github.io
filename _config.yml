@@ -11,7 +11,7 @@ locale                   : "en-US"
 title                    : "Xianrui Wang's Homepage"
 title_separator          : "-"
 name                     : &name "Xianrui Wang"
-description              : &description "Xianrui Wang’s research in audio and speech signal processing."
+description              : &description "Xianrui Wang’s work on audio perception, understanding, and interaction at Huawei."
 url                      : https://xianruiwang.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "academicpages/academicpages.github.io"
@@ -24,9 +24,9 @@ author:
   avatar           : "profile.png"
   name             : "Xianrui(Henry) Wang"
   pronouns         : #"Him" # example: "she/her"  
-  bio              : "Audio and speech signal processing"
-  location         : "Kitakyushu"
-  employer         : "Waseda University"
+  bio              : "Audio perception, understanding, and interaction"
+  location         :
+  employer         : "Huawei Top Minds"
   uri              : # URL
   email            : "wangxianrui97@gmail.com" 
 
