@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 344" role="img" aria-labelledby="title desc"><title id="title">查询方向与写入影响</title><desc id="desc">相对改变量按余弦从正一降至负一，在正交方向为零。</desc>
+<rect x="0" y="0" width="500" height="344" rx="12" fill="#f6f8f4"/>
+<g font-family="STFangsong, FangSong, PingFang SC, serif">
+<text x="20" y="35" text-anchor="start" font-size="23" font-weight="650" fill="#193e36">查询方向决定一次写入的影响</text>
+<text x="20" y="66" text-anchor="start" font-size="17" font-weight="400" fill="#576964">纵轴：沿残差方向的相对改变量</text>
+<path d="M65 87 V267 M65 175 H465" fill="none" stroke="#576964" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M265 88 V267" fill="none" stroke="#a5b9b1" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M65.00 97.00 L69.00 97.04 L73.00 97.15 L77.00 97.35 L81.00 97.62 L85.00 97.96 L89.00 98.38 L93.00 98.88 L97.00 99.45 L101.00 100.10 L105.00 100.82 L109.00 101.61 L113.00 102.48 L117.00 103.42 L121.00 104.42 L125.00 105.50 L129.00 106.65 L133.00 107.86 L137.00 109.14 L141.00 110.49 L145.00 111.90 L149.00 113.37 L153.00 114.90 L157.00 116.49 L161.00 118.14 L165.00 119.85 L169.00 121.61 L173.00 123.42 L177.00 125.28 L181.00 127.19 L185.00 129.15 L189.00 131.16 L193.00 133.21 L197.00 135.29 L201.00 137.42 L205.00 139.59 L209.00 141.79 L213.00 144.02 L217.00 146.29 L221.00 148.58 L225.00 150.90 L229.00 153.24 L233.00 155.60 L237.00 157.98 L241.00 160.38 L245.00 162.80 L249.00 165.22 L253.00 167.66 L257.00 170.10 L261.00 172.55 L265.00 175.00 L269.00 177.45 L273.00 179.90 L277.00 182.34 L281.00 184.78 L285.00 187.20 L289.00 189.62 L293.00 192.02 L297.00 194.40 L301.00 196.76 L305.00 199.10 L309.00 201.42 L313.00 203.71 L317.00 205.98 L321.00 208.21 L325.00 210.41 L329.00 212.58 L333.00 214.71 L337.00 216.79 L341.00 218.84 L345.00 220.85 L349.00 222.81 L353.00 224.72 L357.00 226.58 L361.00 228.39 L365.00 230.15 L369.00 231.86 L373.00 233.51 L377.00 235.10 L381.00 236.63 L385.00 238.10 L389.00 239.51 L393.00 240.86 L397.00 242.14 L401.00 243.35 L405.00 244.50 L409.00 245.58 L413.00 246.58 L417.00 247.52 L421.00 248.39 L425.00 249.18 L429.00 249.90 L433.00 250.55 L437.00 251.12 L441.00 251.62 L445.00 252.04 L449.00 252.38 L453.00 252.65 L457.00 252.85 L461.00 252.96 L465.00 253.00" fill="none" stroke="#137765" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="65" cy="97" r="5" fill="#137765"/>
+<text x="52" y="103" text-anchor="end" font-size="16" font-weight="400" fill="#576964">+1</text>
+<circle cx="265" cy="175" r="5" fill="#137765"/>
+<text x="52" y="181" text-anchor="end" font-size="16" font-weight="400" fill="#576964">0</text>
+<circle cx="465" cy="253" r="5" fill="#137765"/>
+<text x="52" y="259" text-anchor="end" font-size="16" font-weight="400" fill="#576964">−1</text>
+<text x="65" y="291" text-anchor="start" font-size="16" font-weight="400" fill="#193e36">0° · 同向</text>
+<text x="265" y="291" text-anchor="middle" font-size="16" font-weight="400" fill="#193e36">90° · 正交</text>
+<text x="465" y="291" text-anchor="end" font-size="16" font-weight="400" fill="#193e36">180° · 反向</text>
+<text x="250" y="324" text-anchor="middle" font-size="18" font-weight="400" fill="#193e36">键与查询的夹角</text></g></svg>
