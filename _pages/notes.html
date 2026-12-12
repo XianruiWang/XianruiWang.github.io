@@ -1,0 +1,22 @@
+---
+layout: archive
+title: Notes
+permalink: /notes/
+author_profile: true
+---
+{% if site.notes.size == 0 %}
+<p>No study notes published yet.</p>
+{% else %}
+  {% assign sorted_notes = site.notes | sort: 'title' %}
+  {% assign topics = sorted_notes | group_by: 'topic' | sort: 'name' %}
+  {% for topic in topics %}
+  <section>
+    <h2>{{ topic.name | default: 'Uncategorized' | escape }}</h2>
+    <ul>
+      {% for note in topic.items %}
+      <li><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+{% endif %}

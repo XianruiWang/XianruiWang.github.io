@@ -201,6 +201,9 @@ kramdown:
 
 # Collections
 collections:
+  notes:
+    output: true
+    permalink: /notes/:path/
   teaching:
     output: true
     permalink: /:collection/:path/
@@ -217,6 +220,12 @@ collections:
 
 # Defaults
 defaults:
+  - scope:
+      path: ""
+      type: notes
+    values:
+      layout: single
+      author_profile: true
   # _posts
   - scope:
       path: ""

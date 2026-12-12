@@ -167,6 +167,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid $academic-teal; outli
   #main:not(.profile-home) { margin-top: 2rem; margin-bottom: 2.5rem; }
   #main .page__title { font-size: 2.45rem; }
 }
+@media (max-width: 25em) {
+  .site-bar__inner { flex-wrap: wrap; gap: 0; padding: .8rem 0 .3rem; }
+  .site-nav { width: 100%; justify-content: space-between; }
+}
 @media (max-width: 23em) {
   .site-bar__inner { width: calc(100% - 1.6rem); }
   .site-brand, .site-brand:visited { font-size: 1.04rem; gap: .37rem; }

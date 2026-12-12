@@ -7,8 +7,9 @@
     </a>
     <nav class="site-nav" aria-label="Main navigation">
       <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>About</a>
+      {% assign collection_url = page.collection | prepend: '/' | append: '/' %}
       {% for link in site.data.navigation.main %}
-        <a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% elsif page.collection == 'publications' and link.url == '/publications/' %} aria-current="location"{% endif %}>{{ link.title }}</a>
+        <a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% elsif page.collection and link.url == collection_url %} aria-current="location"{% endif %}>{{ link.title }}</a>
       {% endfor %}
       <a class="site-nav__email" href="mailto:{{ site.author.email }}">Email <span aria-hidden="true">↗</span></a>
     </nav>
