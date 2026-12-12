@@ -16,7 +16,7 @@ My doctoral advisors were Prof. [Jingdong Chen](https://scholar.google.com/citat
 
 ## Technical expertise
 
-**Audio foundation models.** My work focuses on speech recognition and understanding in complex acoustic environments, where voices overlap and background noise can obscure what a speaker says. I am also interested in full-duplex dialogue, where a system listens while it speaks and can respond naturally when someone interrupts or takes a turn.
+**Audio foundation models.** My work focuses on how audio foundation models understand spoken language, reason about what they hear, and sustain full-duplex dialogue. In conversation, I study how a model can keep listening while it speaks and respond when a speaker interrupts. I also work on speech recognition and understanding in complex acoustic scenes, where voices overlap and background noise can mask speech.
 
 **Audio front-end processing.** My research addresses recordings in which voices overlap, sound reflects off walls, or a microphone picks up a loudspeaker’s output. I have studied how to isolate a target speaker and how to [cancel nonlinear acoustic echoes](/publication/2024-05-30-paper-BiAEC-number-5) while preserving near-end speech.
 
