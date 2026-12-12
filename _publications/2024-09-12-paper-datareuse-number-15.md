@@ -1,14 +1,13 @@
 ---
-title: "A DATA-REUSE SEMI-BLIND SOURCE SEPARATION APPROACH FOR NONLINEAR
-ACOUSTIC ECHO CANCELLATION"
-collection: publications
-permalink: /publication/2024-09-12-paper-datareuse-number-15
-excerpt: #''
-date: 2024-09-12
-venue: 'IWAENC '
-slidesurl: #'http://academicpages.github.io/files/slides1.pdf'
-paperurl: 'http://XianruiWang.github.io/files/datareuse.pdf'
-citation: #'Your Name, You. (2009). &quot;Paper Title Number 1.&quot; <i>Journal 1</i>. 1(1).'
+title: "A Data-Reuse Semi-Blind Source Separation Approach for Nonlinear Acoustic Echo Cancellation"
+collection: "publications"
+permalink: "/publication/2024-09-12-paper-datareuse-number-15"
+year: 2024
+date: "2024-09-09"
+authors: "Yichen Yang, Xianrui Wang, Andreas Brendel, Wen Zhang, Jacob Benesty, Shoji Makino, Jingdong Chen"
+venue: "International Workshop on Acoustic Signal Enhancement (IWAENC), pp. 379–383"
+doi: "10.1109/iwaenc61483.2024.10694027"
+paperurl: "/files/datareuse.pdf"
 ---
 
 Nonlinear acoustic echo cancellation (NAEC) is of significant importance in acoustic telecommunication. To improve NAEC performance in the double-talk case, semi-blind source separation-based NAEC (SBSS-NAEC) algorithms have been proposed. However, to deal with reverberation and loudspeaker nonlinearities, convolutive transfer function (CTF) models and power series expansions are employed, which significantly increase the number of free parameters and consequently lead to slow convergence speed and, hence, limited performance. In this paper, we introduce the data-reuse strategy, well-known in the adaptive filter literature, into an SBSS-NAEC

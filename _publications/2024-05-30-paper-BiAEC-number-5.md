@@ -1,15 +1,13 @@
 ---
-title: "On Semi-Blind Source Separation-Based Approaches
-to Nonlinear Echo Cancellation Based on Bilinear
-Alternating Optimization"
-collection: publications
-permalink: /publication/2024-05-30-paper-BiAEC-number-5
-excerpt: #''
-date: 2024-05-30
-venue: 'IEEE/ACM Trans. on Audio, Speech, and Lang. Process. '
-slidesurl: #'http://academicpages.github.io/files/slides1.pdf'
-paperurl: 'http://XianruiWang.github.io/files/biaec_2024.pdf'
-citation: #'Your Name, You. (2009). &quot;Paper Title Number 1.&quot; <i>Journal 1</i>. 1(1).'
+title: "On Semi-Blind Source Separation-Based Approaches to Nonlinear Echo Cancellation Based on Bilinear Alternating Optimization"
+collection: "publications"
+permalink: "/publication/2024-05-30-paper-BiAEC-number-5"
+year: 2024
+date: "2024-05-30"
+authors: "Xianrui Wang, Yichen Yang, Andreas Brendel, Tetsuya Ueda, Shoji Makino, Jacob Benesty, Walter Kellermann, Jingdong Chen"
+venue: "IEEE/ACM Transactions on Audio, Speech, and Language Processing, vol. 32, pp. 2973–2987"
+doi: "10.1109/taslp.2024.3407676"
+paperurl: "/files/biaec_2024.pdf"
 ---
 
 Acoustic echo cancellation (AEC) is a crucial task in
