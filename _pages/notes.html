@@ -1,9 +1,11 @@
 ---
-layout: archive
+layout: default
 title: Notes
 permalink: /notes/
-author_profile: true
 ---
+<main id="main">
+  <div class="notes-index">
+    <h1 class="page__title">{{ page.title | escape }}</h1>
 {% if site.notes.size == 0 %}
 <p>No study notes published yet.</p>
 {% else %}
@@ -20,3 +22,5 @@ author_profile: true
   </section>
   {% endfor %}
 {% endif %}
+  </div>
+</main>

@@ -400,11 +400,22 @@
   text-transform: uppercase;
 }
 
+.notes-index,
 .note-reader {
-  width: 100%;
+  width: 66.666667vw;
+  max-width: 44em;
+  font-size: 1.125rem;
+  margin: 0 auto;
   min-width: 0;
   box-sizing: border-box;
-  padding: 1.5rem 3vw 3rem;
+  @media (max-width: 48em) {
+    width: 100%;
+    font-size: 1.0625rem;
+  }
+}
+
+.note-reader {
+  padding: 1.5rem 0 3rem;
   line-height: 1.8;
   overflow-wrap: break-word;
 
@@ -417,7 +428,7 @@
     overflow-x: auto;
   }
 
-  @media (max-width: 42em) {
+  @media (max-width: 48em) {
     padding: 1rem;
     table { display: block; }
   }
