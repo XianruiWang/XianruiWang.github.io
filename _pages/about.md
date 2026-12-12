@@ -14,6 +14,14 @@ I earned my bachelor’s degree in control science and technology in 2019 and my
 
 My doctoral advisors were Prof. [Jingdong Chen](https://scholar.google.com/citations?user=hWAy1jcAAAAJ&hl=en&oi=ao), Prof. [Walter Kellermann](https://scholar.google.com/citations?user=HmreEZUAAAAJ&hl=en&oi=ao) and Prof. [Shoji Makino](https://scholar.google.com/citations?user=pBQfV8QAAAAJ&hl=en&oi=ao). I also work closely with Prof. [Jacob Benesty](https://scholar.google.com/citations?user=8i3o6DUAAAAJ&hl=en&oi=ao), Prof. [Israel Cohen](https://scholar.google.com/citations?user=ZkQc3WMAAAAJ&hl=en&oi=ao), Prof. [Gongping Huang](https://scholar.google.com/citations?user=a3x1k7kAAAAJ&hl=en&oi=ao), Dr. [Andreas Brendel](https://scholar.google.com/citations?user=LyzozeAAAAAJ&hl=en&oi=ao), and [Yichen Yang](https://scholar.google.com/citations?user=880ogZcAAAAJ&hl=en&oi=ao).
 
+## Technical expertise
+
+**Audio foundation models.** I am interested in how large models connect sound with language. One question is how a model can distinguish a speaker’s words from other sounds in a scene and use both to answer a listener’s question.
+
+**Audio front-end processing.** My research addresses recordings in which voices overlap, sound reflects off walls, or a microphone picks up a loudspeaker’s output. I have studied how to isolate a target speaker and how to [cancel nonlinear acoustic echoes](/publication/2024-05-30-paper-BiAEC-number-5) while preserving near-end speech.
+
+**Reinforcement learning.** I am interested in how feedback can guide an audio system over a sequence of decisions. In spoken interaction, for example, the value of asking a clarifying question depends on whether it helps the conversation succeed a few turns later.
+
 ## Academic service
 
 I review for *Computer Speech & Language*, *IEEE Signal Processing Letters*, *IEEE Wireless Communications Letters*, and *Sensors and Actuators A: Physical*. I also review for the International Joint Conference on Neural Networks (IJCNN) and ICASSP.
