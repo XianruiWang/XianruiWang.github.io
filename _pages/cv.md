@@ -59,9 +59,9 @@ redirect_from:
     <h2 id="education">Education</h2>
     <ol class="cv-timeline" role="list">
       <li class="cv-entry">
-        <p class="cv-date">Began <time datetime="2019">2019</time></p>
+        <p class="cv-date"><time datetime="2019">2019</time> – <time datetime="2025">2025</time></p>
         <div class="cv-detail">
-          <h3>Doctoral studies in Information and Communication Engineering</h3>
+          <h3>Ph.D. in Information and Communication Engineering</h3>
           <p class="cv-role">Northwestern Polytechnical University</p>
         </div>
       </li>
