@@ -1,0 +1,98 @@
+.academic-cv {
+  --cv-teal: #175b52;
+  --cv-ink: #202e2b;
+  --cv-muted: #4b5c56;
+  --cv-rule: #c7cfc7;
+  max-width: 52rem;
+
+  section + section { margin-top: 3rem; }
+
+  h2 {
+    margin: 0 0 .2rem;
+    padding-bottom: .6rem;
+    border-bottom: 1px solid var(--cv-teal);
+    color: var(--cv-teal);
+    font-size: 1.35rem;
+    line-height: 1.25;
+  }
+
+  .cv-timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cv-entry {
+    display: grid;
+    grid-template-columns: minmax(9.5rem, 24%) minmax(0, 1fr);
+    gap: 1.5rem;
+    margin: 0;
+    padding: 1.3rem 0 1.4rem;
+
+    + .cv-entry { border-top: 1px solid var(--cv-rule); }
+  }
+
+  .cv-date {
+    margin: .2rem 0 0;
+    color: var(--cv-muted);
+    font-size: .81rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.45;
+
+    time { white-space: nowrap; }
+  }
+
+  .cv-entry--current .cv-date {
+    color: var(--cv-teal);
+    font-weight: 700;
+  }
+
+  .cv-detail {
+    min-width: 0;
+
+    h3 {
+      margin: 0;
+      color: var(--cv-ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1.24;
+    }
+
+    p {
+      max-width: 62ch;
+      margin: .55rem 0 0;
+      font-size: .94rem;
+      line-height: 1.55;
+    }
+
+    .cv-role {
+      margin-top: .2rem;
+      color: var(--cv-muted);
+    }
+
+    .cv-supervisor {
+      color: var(--cv-muted);
+      font-size: .82rem;
+    }
+  }
+
+  .cv-program-name {
+    display: inline-block;
+    margin-left: .25em;
+    color: var(--cv-teal);
+    font: 500 .72em/1.45 system-ui, sans-serif;
+  }
+
+  @media screen and (max-width: 42em) {
+    .cv-entry { grid-template-columns: 1fr; gap: .35rem; }
+    .cv-date { margin: 0; }
+  }
+}
+
+@media print {
+  .academic-cv .cv-entry {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

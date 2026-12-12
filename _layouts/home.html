@@ -1,0 +1,38 @@
+---
+layout: default
+---
+<main class="profile-home" id="main">
+  <section class="profile-hero" aria-labelledby="profile-name">
+    <div class="profile-hero__text">
+      <p class="profile-affiliation"><span>{{ site.author.employer }}</span> <span lang="zh-Hans">华为天才少年计划</span></p>
+      <h1 id="profile-name">Xianrui <em>Wang</em></h1>
+      <p class="profile-alias"><span lang="zh-Hans">王贤锐</span> <span class="profile-alias__line" aria-hidden="true"></span> Henry Wang</p>
+      <p class="profile-intro">{{ page.introduction }}</p>
+      <div class="profile-actions">
+        <a class="profile-button" href="{{ '/publications/' | relative_url }}">Publications <span aria-hidden="true">→</span></a>
+        <a class="profile-text-link" href="{{ site.author.googlescholar | escape }}">Google Scholar <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="profile-portrait">
+      <img src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" alt="Portrait of Xianrui Wang" width="710" height="473" fetchpriority="high">
+    </div>
+  </section>
+
+  <div class="profile-body">
+    <section class="profile-story" aria-labelledby="bio-heading">
+      <h2 id="bio-heading">Biography</h2>
+      {{ content }}
+    </section>
+    <aside class="profile-recent" aria-labelledby="recent-heading">
+      <h2 id="recent-heading">Recent publications</h2>
+      {% assign papers = site.publications | where_exp: 'work', "work.kind != 'patent'" | sort: 'year' | reverse %}
+      <ul>
+        {% for paper in papers limit:3 %}
+          <li><span class="profile-year">{{ paper.year }}</span>
+            <a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a></li>
+        {% endfor %}
+      </ul>
+      <a class="profile-text-link" href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">→</span></a>
+    </aside>
+  </div>
+</main>

@@ -22,11 +22,11 @@ repository               : "academicpages/academicpages.github.io"
 author:
   # Biographic information
   avatar           : "profile.png"
-  name             : "Xianrui(Henry) Wang"
+  name             : "Xianrui (Henry) Wang"
   pronouns         : #"Him" # example: "she/her"  
   bio              : "Audio perception, understanding, and interaction"
   location         :
-  employer         : "Huawei Top Minds"
+  employer         : "Huawei TopMinds"
   uri              : # URL
   email            : "wangxianrui97@gmail.com" 
 

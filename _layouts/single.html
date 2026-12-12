@@ -47,6 +47,9 @@ layout: default
       {% endunless %}
 
       <section class="page__content" itemprop="text">
+        {% if page.collection == 'publications' and page.kind != 'patent' %}
+          <h2 class="publication-abstract-heading" id="abstract">Abstract</h2>
+        {% endif %}
         {{ content }}
 
         {% if page.citation and page.paperurl and page.slidesurl %}

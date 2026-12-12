@@ -1,16 +1,18 @@
 {% assign work = include.work %}
 {% if include.listing %}
-<article class="archive__item">
-  <h3 class="archive__item-title"><a href="{{ work.url | relative_url | escape }}" rel="permalink">{{ work.title | escape }}</a></h3>
+<article class="archive__item publication-record">
+  <h3 class="archive__item-title publication-record__title"><a href="{{ work.url | relative_url | escape }}" rel="permalink">{{ work.title | escape }}</a></h3>
 {% endif %}
-<p class="archive__item-excerpt">
-  {% if work.authors %}{{ work.authors | escape | replace: 'Xianrui Wang', '<strong>Xianrui Wang</strong>' }}<br>{% endif %}
-  {% if work.year %}<time datetime="{{ work.year }}">{{ work.year }}</time>{% if work.venue %} · {% endif %}{% endif %}{% if work.venue %}<i>{{ work.venue | escape }}</i>{% endif %}
-  {% if work.doi or work.paperurl or work.sourceurl %}<br>{% endif %}
-  {% if work.doi %}<a href="https://doi.org/{{ work.doi | escape }}">DOI {{ work.doi | escape }}</a>{% endif %}
-  {% if work.paperurl %}{% if work.doi %} · {% endif %}<a href="{{ work.paperurl | relative_url | escape }}">PDF</a>{% endif %}
-  {% if work.sourceurl %}{% if work.doi or work.paperurl %} · {% endif %}<a href="{{ work.sourceurl | relative_url | escape }}">{% if work.kind == 'patent' %}Patent record{% else %}Publication record{% endif %}</a>{% endif %}
+<p class="archive__item-excerpt publication-meta{% unless include.listing %} publication-meta--detail{% endunless %}">
+  {% if work.authors %}<span class="publication-meta__authors">{{ work.authors | escape | replace: 'Xianrui Wang', '<strong>Xianrui Wang</strong>' }}</span>{% endif %}
+  <span class="publication-meta__venue">{% if work.year %}<time datetime="{{ work.year }}">{{ work.year }}</time>{% if work.venue %} · {% endif %}{% endif %}{% if work.venue %}<cite>{{ work.venue | escape }}</cite>{% endif %}</span>
+  {% if include.listing or work.doi or work.paperurl or work.sourceurl %}
+  <span class="publication-meta__links">
+    {% if include.listing and work.kind != 'patent' %}<a href="{{ work.url | relative_url | escape }}#abstract">Abstract</a>{% endif %}
+    {% if work.doi %}<a href="https://doi.org/{{ work.doi | escape }}">DOI {{ work.doi | escape }}</a>{% endif %}
+    {% if work.paperurl %}<a href="{{ work.paperurl | relative_url | escape }}">PDF</a>{% endif %}
+    {% if work.sourceurl %}<a href="{{ work.sourceurl | relative_url | escape }}">{% if work.kind == 'patent' %}Patent record{% else %}Publication record{% endif %}</a>{% endif %}
+  </span>
+  {% endif %}
 </p>
-{% if include.listing %}
-</article>
-{% endif %}
+{% if include.listing %}</article>{% endif %}

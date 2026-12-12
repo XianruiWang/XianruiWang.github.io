@@ -12,12 +12,12 @@ paperurl: "/files/biaec_2024.pdf"
 
 Acoustic echo cancellation (AEC) is a crucial task in
 full duplex communications. As conventional linear filtering approaches are ineffective to deal with double-talk, various semi-blind
-source separation (SBSS)-based AEC algorithms are deceived,
+source separation (SBSS)-based AEC algorithms have been devised,
 most of which are formulated and implemented in the frequency domain based on the multiplicative transfer function (MTF) model for
 computational efficiency. To avoid large latency and in order to deal
 with loudspeaker nonlinearities, the convolutive transfer function
 (CTF) model and odd power series expansion are leveraged, which
-are employed by numerous SBSS-based nonlinear AEC (SBSSNAEC) algorithms. Conventional SBSS-NAEC methods estimate
+are employed by numerous SBSS-based nonlinear AEC (SBSS-NAEC) algorithms. Conventional SBSS-NAEC methods estimate
 the series expansion coefficients and the CTF filter simultaneously
 making the number of free parameters to estimate large. Hence, the
 corresponding algorithms are computationally expensive and are

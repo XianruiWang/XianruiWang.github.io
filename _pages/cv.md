@@ -1,46 +1,77 @@
 ---
 layout: archive
-title: #"CV"
+title: "Curriculum vitae"
 permalink: /cv/
 author_profile: true
 redirect_from:
   - /resume
 ---
 
-{% include base_path %}
+<div class="academic-cv">
+  <section aria-labelledby="work-experience">
+    <h2 id="work-experience">Work experience</h2>
+    <ol class="cv-timeline" role="list">
+      <li class="cv-entry cv-entry--current">
+        <p class="cv-date">Current</p>
+        <div class="cv-detail">
+          <h3>Huawei TopMinds <span class="cv-program-name" lang="zh-Hans">华为天才少年计划</span></h3>
+          <p>My work focuses on audio perception, understanding, and interaction.</p>
+        </div>
+      </li>
+      <li class="cv-entry">
+        <p class="cv-date"><time datetime="2023-03">Mar 2023</time> – <time datetime="2025-03">Mar 2025</time></p>
+        <div class="cv-detail">
+          <h3>Waseda University</h3>
+          <p class="cv-role">Visiting Scholar, Makino Lab</p>
+          <p>I developed efficient algorithms for source separation and extraction and helped supervise master’s students.</p>
+          <p class="cv-supervisor">Advisor · Prof. Shoji Makino</p>
+        </div>
+      </li>
+      <li class="cv-entry">
+        <p class="cv-date"><time datetime="2020-11">Nov 2020</time> – <time datetime="2021-06">Jun 2021</time></p>
+        <div class="cv-detail">
+          <h3>Huawei Consumer Terminal Business Group</h3>
+          <p class="cv-role">Olab</p>
+          <p>I developed efficient algorithms for dereverberation and source separation. I also worked on acoustic echo cancellation using semi-blind source separation.</p>
+          <p class="cv-supervisor">Team lead · Chunjian Li</p>
+        </div>
+      </li>
+      <li class="cv-entry">
+        <p class="cv-date"><time datetime="2019-02">Feb 2019</time> – <time datetime="2019-06">Jun 2019</time></p>
+        <div class="cv-detail">
+          <h3>Hepu Voice</h3>
+          <p>I designed and implemented algorithms for accurate, efficient sound source localization.</p>
+          <p class="cv-supervisor">Team lead · Jingdong Chen</p>
+        </div>
+      </li>
+      <li class="cv-entry">
+        <p class="cv-date"><time datetime="2016-06">Jun 2016</time> – <time datetime="2018-06">Jun 2018</time></p>
+        <div class="cv-detail">
+          <h3>Northwestern Polytechnical University Football Robot Group</h3>
+          <p>I designed hardware and implemented control algorithms for football robots.</p>
+          <p class="cv-supervisor">Advisor · Haobin Shi</p>
+        </div>
+      </li>
+    </ol>
+  </section>
 
-Education
-======
-* Doctoral studies in Information and Communication Engineering, Northwestern Polytechnical University, beginning in 2019.
-* B.S. in control science and technology , Northwestern Polytechnical University, 2015-2019.
-
-Work experience
-======
-* **Huawei Top Minds** (current)
-  * Audio perception, understanding, and interaction.
-
-* 2023.03-2025.03: Waseda University
-  * Makino Lab, Visiting Scholar
-  * Duties includes:
-    * Derive efficient source separation and extraction algorithms
-    *  Assist supervising master students
-  * Advisor: Prof. Shoji Makino
-
-* 2020.11-2021.06: Huawei Consumer Terminal Business Group
-  * Olab
-  * Duties includes: 
-    * Derive efficient dereverberaton algorthms
-    * Derive efficient source separation algorthms
-    * Derive  efficient semi-blind source separation based acoustc echo cancellaton algorthms
-  * Leader: Chunjian Li
-
-* 2019.02-2019.06: Hepu Voice
-  * Duties includes: 
-    * Derive and implement efficient and accurate source localization algorthms
-  * Leader: Jingdong Chen
-
-* 2016.06-2018.06: Northwestern Polytechnical University Football Robot Group
-  * Duties includes: 
-    * Hardware design 
-    * Implement control algorithms
-  * Advisor: Haobin Shi
+  <section aria-labelledby="education">
+    <h2 id="education">Education</h2>
+    <ol class="cv-timeline" role="list">
+      <li class="cv-entry">
+        <p class="cv-date">Began <time datetime="2019">2019</time></p>
+        <div class="cv-detail">
+          <h3>Doctoral studies in Information and Communication Engineering</h3>
+          <p class="cv-role">Northwestern Polytechnical University</p>
+        </div>
+      </li>
+      <li class="cv-entry">
+        <p class="cv-date"><time datetime="2015">2015</time> – <time datetime="2019">2019</time></p>
+        <div class="cv-detail">
+          <h3>B.S. in Control Science and Technology</h3>
+          <p class="cv-role">Northwestern Polytechnical University</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+</div>

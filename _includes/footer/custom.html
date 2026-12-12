@@ -1,3 +1,6 @@
-<!-- start custom footer snippets -->
-<a href="/sitemap/">Sitemap</a>
-<!-- end custom footer snippets -->
+<nav class="profile-footer-links" aria-label="Profile links">
+  <a href="mailto:{{ site.author.email }}">Email</a>
+  <a href="{{ site.author.orcid }}">ORCID</a>
+  <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a>
+  <a href="{{ '/sitemap/' | relative_url }}">Sitemap</a>
+</nav>

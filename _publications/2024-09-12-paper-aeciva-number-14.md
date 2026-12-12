@@ -10,5 +10,5 @@ doi: "10.1109/iwaenc61483.2024.10694572"
 paperurl: "/files/SBSS_AECIVA.pdf"
 ---
 
-Acoustic echo cancellation (AEC), interference suppression, and noise reduction play important roles in full-duplex communication. However, conventional systems that cascade adaptive filters and beamformers often experience a degradation in performance during doubletalk situations. To tackle this issue, this paper presents a multichannel semi blind source separation (SBSS) method that combines the element-wise iterative source steering (EISS) AEC algorithm with a geometrically constrained independent vector analysis
+Acoustic echo cancellation (AEC), interference suppression, and noise reduction play important roles in full-duplex communication. However, conventional systems that cascade adaptive filters and beamformers often experience a degradation in performance during doubletalk situations. To tackle this issue, this paper presents a multichannel semi-blind-source-separation (SBSS) method that combines the element-wise iterative source steering (EISS) AEC algorithm with a geometrically constrained independent vector analysis
 source extraction algorithm for full-duplex communications. Simulation results confirm the effectiveness of the proposed method.
