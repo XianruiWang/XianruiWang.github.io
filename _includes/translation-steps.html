@@ -1,7 +1,7 @@
 <figure class="word-demo">
   <div class="read-path" aria-live="polite">
     <div class="read-input"><small>解码器输入 · 已生成的前缀</small><strong data-prefix>&lt;BOS&gt;</strong></div>
-    <div class="read-arrow">↓　读前缀，形成查询 Q</div>
+    <div class="read-arrow">↓　自注意力得到 u，再投影成查询 Q</div>
     <div class="read-source">
       <small>编码器保存的英文 · 每个位置提供 K 和 V</small>
       <div class="read-tokens" lang="en">
@@ -13,7 +13,7 @@
     <p class="word-hint">此时还没有译词。选出“她”后，它才会出现在下一步的输入中。</p>
   </div>
   <div class="word-actions" hidden><button type="button" data-back disabled>上一步</button><button type="button" data-next>写入“她”</button></div>
-  <figcaption>图 1　绿色标出本步权重最高的英文位置。百分比是为手算设定的示例。每次点击都把刚选出的词移到上方的前缀里。</figcaption>
+  <figcaption>绿色标出权重最高的英文位置。百分比为教学示例。</figcaption>
 </figure>
 <script>
 (function () {
