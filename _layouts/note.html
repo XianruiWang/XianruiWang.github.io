@@ -9,10 +9,19 @@ layout: compress
   </head>
   <body>
     <main class="note-reader" lang="{{ page.lang | default: site.locale | escape }}">
-      <article>
+      <nav class="note-links" aria-label="文章导航">
+        <a href="{{ '/notes/' | relative_url }}">← Notes</a>
+        <a href="{{ '/' | relative_url }}">个人主页</a>
+      </nav>
+      <article id="article-top">
         <h1>{{ page.title | escape }}</h1>
         <div class="page__content">{{ content }}</div>
       </article>
+      <nav class="note-links" aria-label="读完文章">
+        <a href="{{ '/notes/' | relative_url }}">← Notes</a>
+        <a href="{{ '/' | relative_url }}">个人主页</a>
+        <a href="#article-top">回到顶部 ↑</a>
+      </nav>
     </main>
   </body>
 </html>
