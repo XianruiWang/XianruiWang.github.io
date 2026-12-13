@@ -1,33 +1,48 @@
-<section class="word-demo" aria-label="逐词翻译练习">
-  <p class="source-words" lang="en"><span>She</span> <span>arrived</span> <span>yesterday</span></p>
-  <p class="translation-line" aria-live="polite"><strong>她</strong><span>＿＿</span></p>
-  <p class="word-hint">下一步要交代时间。上面哪个词告诉你她是哪天到的？</p>
-  <div class="word-actions"><button type="button" data-back>上一步</button><button type="button" data-next>看时间词</button></div>
-  <noscript>She → 她，yesterday → 昨天，arrived → 到了。合起来是“她昨天到了”。</noscript>
-</section>
+<figure class="word-demo">
+  <div class="read-path" aria-live="polite">
+    <div class="read-input"><small>解码器输入 · 起点和已写的中文</small><strong data-prefix>〈开始〉</strong></div>
+    <div class="read-arrow">↓　读前缀，形成查询 Q</div>
+    <div class="read-source">
+      <small>编码器保存的英文 · 每个位置提供 K 和 V</small>
+      <div class="read-tokens" lang="en">
+        <span>She<b>80%</b></span><span>arrived<b>10%</b></span><span>yesterday<b>10%</b></span>
+      </div>
+    </div>
+    <div class="read-arrow">↓　按权重读出内容，结合前缀预测</div>
+    <div class="read-result">本步选出的词　<strong data-token>她</strong></div>
+    <p class="word-hint">第一个词从起始标记出发。选出“她”后，它才会出现在下一步的输入中。</p>
+  </div>
+  <div class="word-actions" hidden><button type="button" data-back disabled>上一步</button><button type="button" data-next>写入“她”</button></div>
+  <figcaption>图 1　绿色标出本步权重最高的英文位置。百分比是为手算设定的示例。每次点击都把刚选出的词移到上方的前缀里。</figcaption>
+</figure>
 <script>
 (function () {
   const demo = document.querySelector('.word-demo');
-  const words = demo.querySelectorAll('.source-words span');
+  const words = demo.querySelectorAll('.read-tokens span');
   const back = demo.querySelector('[data-back]');
   const next = demo.querySelector('[data-next]');
   const steps = [
-    [0, '她', '先找谁做了这件事。She 对应“她”。下一步要交代时间，哪个词告诉你是哪天？', '看时间词'],
-    [2, '她昨天', 'yesterday 在句尾，中文先写“昨天”。现在还差一个动作，她做了什么？', '找动作'],
-    [1, '她昨天到了。', '回到中间的 arrived，写下“到了”。这次依次读了英文的第 1、3、2 个位置。', '再试一次']
+    [0, '她', '第一个词从起始标记出发。选出“她”后，它才会出现在下一步的输入中。'],
+    [2, '昨天', '已经写了主语“她”。这次查询在英文句尾读到较强的时间信息，模型选出“昨天”。'],
+    [1, '到了', '前缀里已有主语和时间。英文表示仍是同一组，这次查询更关注中间的动作 arrived。'],
+    [null, '〈结束〉', '完整前缀是“她昨天到了”。模型选出结束标记，生成停止。']
   ];
   let index = 0;
   function show() {
-    const [active, translation, hint, label] = steps[index];
-    words.forEach((word, i) => word.classList.toggle('is-read', i === active));
-    demo.querySelector('.translation-line strong').textContent = translation;
-    demo.querySelector('.translation-line span').hidden = index === steps.length - 1;
+    const [active, token, hint] = steps[index];
+    demo.querySelector('[data-prefix]').textContent = '〈开始〉 ' + steps.slice(0, index).map(step => step[1]).join(' · ');
+    words.forEach((word, i) => {
+      word.classList.toggle('is-read', i === active);
+      word.querySelector('b').textContent = active === null ? '—' : (i === active ? '80%' : '10%');
+    });
+    demo.querySelector('[data-token]').textContent = token;
     demo.querySelector('.word-hint').textContent = hint;
     back.disabled = index === 0;
-    next.textContent = label;
+    next.textContent = index === steps.length - 1 ? '从头再看' : '写入“' + token + '”';
   }
   back.onclick = () => { index -= 1; show(); };
   next.onclick = () => { index = (index + 1) % steps.length; show(); };
   show();
+  demo.querySelector('.word-actions').hidden = false;
 })();
 </script>

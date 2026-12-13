@@ -1,0 +1,23 @@
+<figure class="visibility-pair">
+  <div class="visibility-grids">
+    <div>
+      <strong>自注意力 · 读中文前缀</strong>
+      <div class="visibility-map">
+        <small>预测</small><span>起点</span><span>她</span><span>昨天</span>
+        <span>她</span><b>✓</b><i>×</i><i>×</i>
+        <span>昨天</span><b>✓</b><b>✓</b><i>×</i>
+        <span>到了</span><b>✓</b><b>✓</b><b>✓</b>
+      </div>
+    </div>
+    <div>
+      <strong>交叉注意力 · 读英文原文</strong>
+      <div class="visibility-map">
+        <small>预测</small><span>She</span><span>arrived</span><span>yesterday</span>
+        <span>她</span><b>✓</b><b>✓</b><b>✓</b>
+        <span>昨天</span><b>✓</b><b>✓</b><b>✓</b>
+        <span>到了</span><b>✓</b><b>✓</b><b>✓</b>
+      </div>
+    </div>
+  </div>
+  <figcaption>图 2　每一行对应一次预测。✓ 表示允许读取，× 表示被遮住。允许读取的位置还要通过打分决定各占多少。</figcaption>
+</figure>
