@@ -1,0 +1,33 @@
+<section class="word-demo" aria-label="逐词翻译练习">
+  <p class="source-words" lang="en"><span>She</span> <span>arrived</span> <span>yesterday</span></p>
+  <p class="translation-line" aria-live="polite"><strong>她</strong><span>＿＿</span></p>
+  <p class="word-hint">下一步要交代时间。上面哪个词告诉你她是哪天到的？</p>
+  <div class="word-actions"><button type="button" data-back>上一步</button><button type="button" data-next>看时间词</button></div>
+  <noscript>She → 她，yesterday → 昨天，arrived → 到了。合起来是“她昨天到了”。</noscript>
+</section>
+<script>
+(function () {
+  const demo = document.querySelector('.word-demo');
+  const words = demo.querySelectorAll('.source-words span');
+  const back = demo.querySelector('[data-back]');
+  const next = demo.querySelector('[data-next]');
+  const steps = [
+    [0, '她', '先找谁做了这件事。She 对应“她”。下一步要交代时间，哪个词告诉你是哪天？', '看时间词'],
+    [2, '她昨天', 'yesterday 在句尾，中文先写“昨天”。现在还差一个动作，她做了什么？', '找动作'],
+    [1, '她昨天到了。', '回到中间的 arrived，写下“到了”。这次依次读了英文的第 1、3、2 个位置。', '再试一次']
+  ];
+  let index = 0;
+  function show() {
+    const [active, translation, hint, label] = steps[index];
+    words.forEach((word, i) => word.classList.toggle('is-read', i === active));
+    demo.querySelector('.translation-line strong').textContent = translation;
+    demo.querySelector('.translation-line span').hidden = index === steps.length - 1;
+    demo.querySelector('.word-hint').textContent = hint;
+    back.disabled = index === 0;
+    next.textContent = label;
+  }
+  back.onclick = () => { index -= 1; show(); };
+  next.onclick = () => { index = (index + 1) % steps.length; show(); };
+  show();
+})();
+</script>

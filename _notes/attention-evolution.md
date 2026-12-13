@@ -4,20 +4,13 @@ topic: "注意力机制"
 lang: zh-Hans
 ---
 
-小林把红钥匙放进抽屉，把蓝钥匙放进书包。出门前，他问你：“蓝钥匙在哪儿？”
+试着把 **She arrived yesterday.** 译成中文。我们约定先写“她”，再交代时间，最后说发生了什么。现在，纸上只有一个字。
 
-你大概已经答出了“书包”。再问一句：“抽屉里是哪把钥匙？”这一次，你会回头看前半句。同一句话，问题一换，值得细读的地方也跟着变了。
+{% include translation-steps.html %}
 
-<figure style="margin:1.4em 0;text-align:center;line-height:1.7">
-<div style="display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:5px;align-items:center;font-size:.88em">
-<strong>这次想找</strong><span>红钥匙<br>放进抽屉</span><span>蓝钥匙<br>放进书包</span>
-<span>蓝钥匙在哪？</span><span style="background:#eef3f5;color:#435563;padding:.5em 0">抽屉</span><strong style="background:#106562;color:white;padding:.5em 0">书包</strong>
-<span>抽屉里有啥？</span><strong style="background:#106562;color:white;padding:.5em 0">红钥匙</strong><span style="background:#eef3f5;color:#435563;padding:.5em 0">蓝钥匙</span>
-</div>
-<figcaption>横着读每一行。深色标出回答这个问题时最有用的线索。</figcaption>
-</figure>
+**为什么写完“她”，目光要跳到句尾？** 英语把时间放在最后，而我们选的中文语序把时间放在动作前面。如果按英文从左到右每次只取下一个词，第二步就会碰到 arrived。此时我们要找的时间却在第三个位置。等写完“昨天”，还得回到刚才跳过的词。
 
-人可以直接指着一句话说“看这里”。怎样把这个动作教给一个只会处理数字的模型？先给每处线索分配一个数字，表示这次要从那里读多少。等问题变了，再重新分配这些数字。这就是注意力的一种直观理解。
+把 yesterday 换成 today，再读一次。开头仍然是“她”，下一步却要写“今天”。可见，光知道写到哪里还不够，还得能找回英文里的具体信息。
 
 * 目录
 {:toc}
@@ -26,29 +19,21 @@ lang: zh-Hans
 
 ### 2014–2015：预测下一个译词时，应该读原文的哪里？
 
-把英语 **I like apples** 译成中文，写到“我喜欢”时，下一步该写什么？这里把输入的英语叫作**原文**，把正在写的中文叫作**译文**。如果原文换成 **I like pears**，纸上的“我喜欢”一字未变，接下来要写的却从“苹果”变成了“梨”。解码器要想选对，就得读到英语句尾的信息。
-
-再试一句 **She arrived yesterday**。一种自然的译法是“她昨天到了”。假设每次写一个词，写完“她”，你会先去读句尾的 yesterday，接着又回到中间的 arrived。把这三次停顿画出来，就能看见两种语言的词序怎样错开。
-
-<figure style="margin:1.4em 0;text-align:center;line-height:1.6">
-<div style="display:grid;grid-template-columns:1.05fr .8fr 1fr 1.2fr;gap:4px;font-size:clamp(13px,2vw,17px);align-items:center">
-<strong>已写下</strong><span>She</span><span>arrived</span><span>yesterday</span>
-<span>起笔</span><span style="padding:.55em 0;background:#106562;color:white">80%</span><span style="padding:.55em 0;background:#e9f1f2;color:#324751">10%</span><span style="padding:.55em 0;background:#e9f1f2;color:#324751">10%</span>
-<span>她</span><span style="padding:.55em 0;background:#e9f1f2;color:#324751">10%</span><span style="padding:.55em 0;background:#e9f1f2;color:#324751">10%</span><span style="padding:.55em 0;background:#106562;color:white">80%</span>
-<span>她昨天</span><span style="padding:.55em 0;background:#e9f1f2;color:#324751">10%</span><span style="padding:.55em 0;background:#106562;color:white">80%</span><span style="padding:.55em 0;background:#e9f1f2;color:#324751">10%</span>
-</div>
-<figcaption>每行是一次读取，权重合计 100%。深色格从左跳到右，再回到中间。数字为教学示例，按词划分。</figcaption>
-</figure>
-
-**停在第二行。** 模型眼前只有完整的英语句子和刚写下的“她”。看图顶端的三个英语词，哪一个能帮助它写出时间？这一行给 yesterday 分了 80% 的权重。写出“昨天”以后，第三行把重点移回 arrived，帮助模型补上“到了”。
-
-训练时，我们会把正确译文的前半段给模型看，用下一个正确的词检查它的预测。实际翻译时，模型读到的是自己已经写出的词。两种情况下，它都要根据当前进度从英语句子里找线索。
+我们把英文叫作**原文**，正在写的中文叫作**译文**。模型中负责读英文的部分叫**编码器**，负责逐步写中文的部分叫**解码器**。上面用三个词演示了三次读取。现在把画面停在第二步，看看模型能怎样完成这次读取。
 
 **早期模型怎样把原文交给解码器？** 编码器依次读入原文，把读过的信息汇集到一个固定维度的向量里。解码器以这个向量为条件，逐步生成译文。每一步的解码状态都会随已生成的内容改变，但从原文传过来的信息在解码开始前就已经压缩完了。若某个细节没有保存在这个向量里，等到预测确实需要它时，解码器也没有通路回到原文的相应位置。这就是固定上下文的瓶颈。
 
 **注意力改动的是这条读取通路。** 既然编码器在处理每个原文位置时本来就会计算一个表示，可以把这些表示都留下。解码器每预测一个词，就根据自己的当前进度重新读取一次。这样，编码阶段负责保存候选信息；等到知道这一步需要什么时，解码阶段才决定如何组合它们。要把这个想法变成可训练的计算，还需要依次解决三个问题。
 
-**第一步，图里的一个格子是怎么算出来的？** 看第二行、第三列的 80%。行号 <var>t = 2</var> 表示准备写第二个中文词，列号 <var>i = 3</var> 指向第三个英语词 yesterday。模型会把“已经写了她”这份进度存成向量 <var>s₁</var>，把 yesterday 连同周围的语境编码成向量 <var>h₃</var>。拿这两个向量算出一个匹配分数 <var>e₂₃</var>，再和本行另外两个分数一起换算成百分比。
+**怎样用数字表示“多看一眼句尾”？** 假设这次有十份注意力，给 She 和 arrived 各一份，给 yesterday 八份。这样既能突出时间，又能保留谁做了什么的信息。
+
+<figure class="word-weights">
+<div><span>She · 10%</span><span>arrived · 10%</span><strong>yesterday · 80%</strong></div>
+<div class="weight-units" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<figcaption>每格代表一成。这里人为选了便于手算的数字，实际权重由模型学习。</figcaption>
+</figure>
+
+**第一步，给每个英文词打分。** 把每次预测排成一行，每个英文词排成一列。行号 <var>t = 2</var> 表示准备写第二个中文词，列号 <var>i = 3</var> 指向第三个英语词 yesterday。模型会把“已经写了她”这份进度存成向量 <var>s₁</var>，把 yesterday 连同周围的语境编码成向量 <var>h₃</var>。拿这两个向量算出一个匹配分数 <var>e₂₃</var>，再和本行另外两个分数一起换算成百分比。
 
 换到任意一格，行对应的译文进度写作 <var>sₜ₋₁</var>，列对应的原文表示写作 <var>hᵢ</var>，匹配分数写作 <var>eₜᵢ</var>。固定一行比较各列，模型才能选择原文中的位置。固定一列比较各行，才能看出同一个词在不同进度下有多重要。
 
@@ -68,7 +53,7 @@ $$
 c_t=\sum_{i=1}^{n}\alpha_{ti}h_i .
 $$
 
-把图中第二行算一遍。假设三个匹配分数依次是 0、0、log 8，取指数得到 1、1、8。总和为 10，因此第三个位置占 8/10，也就是图中的 80%。把这三个比例代入第二式，得到
+把第二次读取算一遍。假设三个匹配分数依次是 0、0、log 8，取指数得到 1、1、8。总和为 10，因此第三个位置占 8/10，也就是图中的 80%。把这三个比例代入第二式，得到
 
 $$
 c_2=0.1h_1+0.1h_2+0.8h_3.
